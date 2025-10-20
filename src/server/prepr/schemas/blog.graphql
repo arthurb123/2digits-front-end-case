@@ -1,0 +1,27 @@
+query Blog($id: String!) {
+  Blog(id: $id) {
+    _id
+    content {
+      ... on Text {
+        html
+        body
+        text
+        format
+      }
+    }
+    title
+    categories {
+      _id
+      body
+      slug
+    }
+    banner_image {
+      caption
+      url
+    }
+    related_blogs {
+      _id
+      title
+    }
+  }
+}

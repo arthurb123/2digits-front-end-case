@@ -1,0 +1,34 @@
+query Blogs($skip: Int, $limit: Int, $nameFilter: String, $categoryFilter: [String]) {
+  Blogs(
+    skip: $skip
+    limit: $limit
+    where: { title_contains: $nameFilter, categories_any: $categoryFilter }
+  ) {
+    items {
+      _id
+      banner_image {
+        url
+        caption
+      }
+      categories {
+        _id
+        body
+        slug
+      }
+      content {
+        ... on Text {
+          html
+          body
+          text
+          format
+        }
+      }
+      title
+      related_blogs {
+        _id
+        title
+      }
+    }
+    total
+  }
+}

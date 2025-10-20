@@ -1,0 +1,14 @@
+query Navigations {
+  Navigations {
+    items {
+      _slug
+      items {
+        _id
+        title
+        link_to_page {
+          _slug
+        }
+      }
+    }
+  }
+}
